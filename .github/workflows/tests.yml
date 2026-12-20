@@ -1,7 +1,5 @@
-yaml
-
 name: CI
-on:
+"on":
   push:
     branches: [main]
   pull_request:
