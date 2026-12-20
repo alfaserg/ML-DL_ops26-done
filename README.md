@@ -24,19 +24,44 @@ s3 = boto3.client(
 Количество строк - 5724
 Количество столбцов - 13 (`listing_id`, `snapshot_date`, `latitude`, `longitude`, `accommodates`, `bathrooms`, `bedrooms`, `beds`, `minimum_nights`, `neighbourhood_cleansed`, `property_type`, `room_type`, `price`)
 
-## Структура проекта
-```
-ML-DL_ops26/
-├── 01_read_data.ipynb
-├── .gitignore
-└── README.md
-```
-
 ## Переменные окружения
 ```bash
 set AWS_ACCESS_KEY_ID=KEY_ID
 set AWS_SECRET_ACCESS_KEY=ACCESS_KEY
 set AWS_DEFAULT_REGION=ru-central1
+```
+
+## Структура проекта
+```
+ML-DL_ops26-done/
+├── 01_read_data.ipynb
+├── 01_training.ipynb
+├── 02_pipeline.ipynb
+├── 03_mlflow.ipynb
+├── train_model.py
+├── api.py
+├── Streamlit_app.py
+├── Dockerfile
+├── Dockerfile.api
+├── compose.yaml
+├── requirements.txt
+├── requirements-api.txt
+├── tests/
+│   ├── __init__.py
+│   ├── test_read_split.py
+│   ├── test_pipe.py
+│   └── test_api.py
+├── .github/workflows/tests.yml
+├── .gitignore
+└── README.md
+```
+
+## Ноутбуки
+```
+01_read_data.ipynb - проверка чтения из S3
+01_training.ipynb - ноутбук подготовки данных и обучения модели
+02_pipeline.ipynb - ноутбук подготовки пайплайна, сохранения пайплайна и модели в model.pkl
+03_mlflow.ipynb - отслеживание обучения моделей, логирование параметров и метрик
 ```
 
 ## Команды запуска
@@ -108,3 +133,17 @@ services:
       train:
         condition: service_completed_successfully
 ```
+## Тесты и CI
+```bash
+pytest tests/ -v
+```
+test_read_split.py - проверка разбиения данных по сумме размеров train и test
+test_pipe.py - проверка что количество предсказаний равно количеству объектов; проверка возврата предсказаний на каждый объект; проверка обработки пропусков и воспроизводимости
+test_api.py - проверка функционирования api с использованием mock модели (model.pkl не нужен)
+Тесты запускаются автоматически (workflow .github/workflows/tests.yml) при push и pull_request в main, устанавливает Python 3.14 и зависимости, запускается pytest tests/ -v.
+
+## Streamlit
+```bash
+streamlit run Streamlit_app.py
+```
+Через загрузку csv c столбцами "prediction" и "sample" - приложение покажет количество предсказаний, основные статистики, распределения предсказаний и сравнение выборок
