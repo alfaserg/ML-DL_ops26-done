@@ -5,7 +5,7 @@
 **Endpoint**: https://storage.yandexcloud.net
 **Доступ**: через boto3
 **Бакет**: mlops26-course-bucket
-**Файл**: path/data/train.csv
+**Файл**: prepared/listings.csv
 
 ## Пример подключения
 ```python
@@ -136,10 +136,10 @@ services:
 ## Тесты и CI
 ```bash
 pytest tests/ -v
-
-test_read_split.py - проверка разбиения данных по сумме размеров train и test
-test_pipe.py - проверка что количество предсказаний равно количеству объектов; проверка возврата предсказаний на каждый объект; проверка обработки пропусков и воспроизводимости
-test_api.py - проверка функционирования api с использованием mock модели (model.pkl не нужен)
+```
+- test_read_split.py - проверка разбиения данных по сумме размеров train и test
+- test_pipe.py - проверка что количество предсказаний равно количеству объектов; проверка возврата предсказаний на каждый объект; проверка обработки пропусков и воспроизводимости
+- test_api.py - проверка функционирования api с использованием mock модели (model.pkl не нужен)
 Тесты запускаются автоматически (workflow .github/workflows/tests.yml) при push и pull_request в main, устанавливает Python 3.14 и зависимости, запускается pytest tests/ -v.
 ```
 ## Streamlit
