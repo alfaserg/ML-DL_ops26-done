@@ -1,7 +1,5 @@
-﻿yaml
-
-name: CI
-'on':
+﻿name: CI
+"on":
   push:
     branches: [main]
   pull_request:
